@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.cineverse.android.application)
     alias(libs.plugins.cineverse.android.compose)
+    alias(libs.plugins.cineverse.hilt)
 }
 
 val keystoreProperties = Properties().apply {
@@ -52,10 +53,15 @@ android {
 
 dependencies {
     implementation(projects.core.designsystem)
+    implementation(projects.core.network)
+    implementation(projects.core.model)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)            // collectAsStateWithLifecycle
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

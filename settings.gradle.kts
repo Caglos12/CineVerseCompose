@@ -27,4 +27,8 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "CineVerseCompose"
 include(":app")
+include(":core:common")
+include(":core:model")
+include(":core:network")
 include(":core:designsystem")
+include(":core:common")
