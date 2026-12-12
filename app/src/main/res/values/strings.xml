@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CineVerse</string>
+    <string name="nav_movies">Películas</string>
+    <string name="nav_tv">Series</string>
+    <string name="nav_favorites">Favoritos</string>
+</resources>

@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+.navigation/
+local.properties
+
+# Secretos y firmas: NUNCA al repositorio
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+google-services.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

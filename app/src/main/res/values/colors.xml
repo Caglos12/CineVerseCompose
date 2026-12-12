@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash siempre oscuro (identidad "cine"), independiente del tema del sistema. -->
+    <color name="splash_background">#FF0B0F1A</color>
+    <color name="ic_launcher_background">#FF0B0F1A</color>
+    <color name="window_background">#FFF8F8FC</color>
+</resources>
