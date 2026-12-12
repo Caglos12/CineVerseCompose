@@ -21,12 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.cineversecompose.core.designsystem.theme.RatingGold
-import java.util.Locale
 
 @Composable
 fun RatingBadge(
@@ -34,6 +34,8 @@ fun RatingBadge(
     modifier: Modifier = Modifier,
     voteCount: Int? = null,
 ) {
+    val locale = LocalLocale.current.platformLocale
+
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
@@ -49,7 +51,7 @@ fun RatingBadge(
             modifier = Modifier.size(16.dp),
         )
         Text(
-            text = String.format(Locale.getDefault(), "%.1f", rating),
+            text = String.format(locale, "%.1f", rating),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
         )
