@@ -1,7 +1,22 @@
+import java.util.Properties
+
 plugins {
-    alias(libs.plugins.cineverse.android.application) // SDK, Java y targetSdk vienen de build-logic
-    alias(libs.plugins.cineverse.android.compose)     // Compose + BOM
+    alias(libs.plugins.cineverse.android.application)
+    alias(libs.plugins.cineverse.android.compose)
 }
+
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.isFile) file.inputStream().use(::load)
+}
+
+fun signingValue(envName: String, propertyName: String): String? =
+    providers.environmentVariable(envName).orNull?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingValue("SIGNING_KEYSTORE_PATH", "storeFile")
+    ?.let { rootProject.file(it) }
+    ?.takeIf { it.isFile }
 
 android {
     namespace = "com.example.cineversecompose"
@@ -9,8 +24,19 @@ android {
     defaultConfig {
         applicationId = "com.example.cineversecompose"
         versionCode = 1
-        versionName = "1.0"
+        versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = signingValue("SIGNING_KEYSTORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -18,6 +44,8 @@ android {
             optimization {
                 enable = true
             }
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }

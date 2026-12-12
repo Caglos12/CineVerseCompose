@@ -1,0 +1,105 @@
+name: CD
+
+on:
+  push:
+    branches: [qas, main]
+  workflow_dispatch:
+
+# No se cancelan builds de release a medio camino: se encolan.
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build release (${{ github.ref_name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # necesario para crear el GitHub Release en main
+
+    env:
+      TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+      SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+      SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+      SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validar Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Configurar Gradle (con caché)
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          cache-read-only: true
+
+      - name: Dar permisos a gradlew
+        run: chmod +x gradlew
+
+      # Si existe el secret, decodifica el keystore a un archivo temporal fuera del repo.
+      - name: Preparar keystore de firma
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+            echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Keystore de release configurado."
+          else
+            echo "::warning::Sin SIGNING_KEYSTORE_BASE64: el release se firmará con la llave debug."
+          fi
+
+      - name: Leer versión
+        id: version
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "name=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Versión: $VERSION"
+
+      # ---------- QAS: APK para pruebas ----------
+      - name: Build APK release (QA)
+        if: github.ref_name == 'qas'
+        run: ./gradlew assembleRelease
+
+      - name: Subir APK de QA
+        if: github.ref_name == 'qas'
+        uses: actions/upload-artifact@v5
+        with:
+          name: cineverse-qa-v${{ steps.version.outputs.name }}-${{ github.run_number }}
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 14
+
+      # ---------- MAIN: APK + AAB + GitHub Release ----------
+      - name: Build APK y AAB release
+        if: github.ref_name == 'main'
+        run: ./gradlew assembleRelease bundleRelease
+
+      - name: Renombrar artefactos
+        if: github.ref_name == 'main'
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk "dist/CineVerse-v${{ steps.version.outputs.name }}.apk"
+          cp app/build/outputs/bundle/release/*.aab "dist/CineVerse-v${{ steps.version.outputs.name }}.aab"
+
+      - name: Crear GitHub Release
+        if: github.ref_name == 'main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}-build.${{ github.run_number }}
+          name: CineVerse v${{ steps.version.outputs.name }} (build ${{ github.run_number }})
+          generate_release_notes: true
+          files: dist/*
+
+      - name: Borrar keystore temporal
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
