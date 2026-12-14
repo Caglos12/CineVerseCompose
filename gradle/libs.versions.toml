@@ -28,6 +28,7 @@ lottie = "6.7.1"
 haze = "1.7.2"
 youtubePlayer = "13.0.0"
 javaxInject = "1"
+errorProneAnnotations = "2.38.0"
 appcompat = "1.6.1"
 material = "1.10.0"
 
@@ -90,6 +91,7 @@ haze = { group = "dev.chrisbanes.haze", name = "haze", version.ref = "haze" }
 youtube-player-core = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "youtubePlayer" }
 
 javax-inject = { group = "javax.inject", name = "javax.inject", version.ref = "javaxInject" }
+errorprone-annotations = { group = "com.google.errorprone", name = "error_prone_annotations", version.ref = "errorProneAnnotations" }
 
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }

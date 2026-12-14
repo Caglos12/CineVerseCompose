@@ -14,6 +14,8 @@ class HiltConventionPlugin : Plugin<Project> {
                 "ksp"(libs.lib("hilt-compiler"))
                 // Permite a Dagger leer metadata de la versión de Kotlin del proyecto.
                 "ksp"(libs.lib("kotlin-metadata"))
+                // El código que genera Hilt usa @CanIgnoreReturnValue: sólo se necesita al compilar.
+                "compileOnly"(libs.lib("errorprone-annotations"))
             }
 
             pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {

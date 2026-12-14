@@ -4,11 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.navigation.compose.rememberNavController
 import com.example.cineversecompose.core.designsystem.theme.CineVerseTheme
-import com.example.cineversecompose.sandbox.TmdbSandboxScreen
+import com.example.cineversecompose.navigation.CineVerseNavHost
 import dagger.hilt.android.AndroidEntryPoint
 
-/** @AndroidEntryPoint permite que Hilt entregue ViewModels a las pantallas de esta Activity. */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,7 +16,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CineVerseTheme {
-                TmdbSandboxScreen()
+                val navController = rememberNavController()
+                CineVerseNavHost(navController = navController)
             }
         }
     }

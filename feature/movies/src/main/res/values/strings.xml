@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movies_title">Películas</string>
+    <string name="movies_search_hint">Buscar películas</string>
+</resources>
