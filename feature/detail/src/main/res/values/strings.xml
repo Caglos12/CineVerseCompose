@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_favorite_added">Añadido a favoritos</string>
+    <string name="detail_favorite_removed">Eliminado de favoritos</string>
+    <string name="detail_trailer">Tráiler</string>
+    <string name="detail_no_trailer">No hay tráiler disponible.</string>
+    <string name="detail_where_to_watch">Dónde ver</string>
+    <string name="detail_streaming">Streaming</string>
+    <string name="detail_rent">Renta</string>
+    <string name="detail_buy">Compra</string>
+    <string name="detail_no_providers">No está disponible en plataformas de tu región (%1$s).</string>
+    <string name="detail_providers_attribution">Región %1$s · Datos de JustWatch vía TMDB</string>
+    <string name="detail_see_options">Ver opciones en TMDB</string>
+    <string name="detail_cast">Reparto principal</string>
+    <string name="detail_reviews">Reseñas</string>
+    <string name="detail_no_reviews">Aún no hay reseñas para este título.</string>
+    <string name="detail_read_more">Leer más</string>
+    <string name="detail_read_less">Ver menos</string>
+</resources>
