@@ -285,16 +285,14 @@ gitGraph
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Version Catalog, `build-logic`, `core:designsystem` | ✅ `v0.1.0-fase1` |
-| 2 | `core:common`, `core:model`, `core:network`: conexión con TMDB | ⏳ |
-| 3 | Hilt, `core:domain`, `core:data`, `feature:movies`: cuadrícula de pósters | ⏳ |
-| 4 | Room, Paging 3 + `RemoteMediator`, filtros y búsqueda | ⏳ |
-| 5 | Navegación *type-safe*, `feature:detail`, *shared elements* | ⏳ |
-| 6 | `feature:person`, tráiler de YouTube, plataformas | ⏳ |
-| 7 | `feature:favorites` con Room + WorkManager | ⏳ |
-| 8 | `feature:tvshows` | ⏳ |
-| 9 | Navegación adaptativa, Haze, aviso sin conexión | ⏳ |
-| 10 | Splash animado, Lottie, endurecimiento de seguridad y R8 | ⏳ |
-
+| 2 | `core:common`, `core:model`, `core:network` + Hilt: conexión con TMDB | ✅ `v0.2.0-fase2` |
+| 3 | `core:domain`, `core:database`, `core:data`, `core:ui`, `feature:movies`: catálogo con Paging 3 + `RemoteMediator`, Room, filtros y búsqueda | ✅ `v0.3.0-fase3` |
+| 4 | Navegación *type-safe*, `feature:detail` (tráiler y plataformas incluidos), *shared elements* | `v0.4.0-fase4`|
+| 5 | `feature:person`: biografía, "conocido por" y filmografía | ⏳ |
+| 6 | `feature:favorites` con Room + WorkManager | ⏳ |
+| 7 | `feature:tvshows` | ⏳ |
+| 8 | Navegación adaptativa, Haze, aviso sin conexión | ⏳ |
+| 9 | Splash animado, Lottie, endurecimiento de seguridad y R8 | ⏳ |
 ---
 
 ## 👤 Autor

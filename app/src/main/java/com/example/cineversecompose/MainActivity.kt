@@ -4,9 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.navigation.compose.rememberNavController
 import com.example.cineversecompose.core.designsystem.theme.CineVerseTheme
-import com.example.cineversecompose.navigation.CineVerseNavHost
+import com.example.cineversecompose.ui.CineVerseApp
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -16,8 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CineVerseTheme {
-                val navController = rememberNavController()
-                CineVerseNavHost(navController = navController)
+                CineVerseApp()
             }
         }
     }
