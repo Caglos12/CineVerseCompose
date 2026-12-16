@@ -38,3 +38,4 @@ include(":core:ui")
 
 include(":feature:movies")
 include(":feature:detail")
+include(":feature:person")

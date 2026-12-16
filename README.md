@@ -287,8 +287,8 @@ gitGraph
 | 1 | Version Catalog, `build-logic`, `core:designsystem` | ✅ `v0.1.0-fase1` |
 | 2 | `core:common`, `core:model`, `core:network` + Hilt: conexión con TMDB | ✅ `v0.2.0-fase2` |
 | 3 | `core:domain`, `core:database`, `core:data`, `core:ui`, `feature:movies`: catálogo con Paging 3 + `RemoteMediator`, Room, filtros y búsqueda | ✅ `v0.3.0-fase3` |
-| 4 | Navegación *type-safe*, `feature:detail` (tráiler y plataformas incluidos), *shared elements* | `v0.4.0-fase4`|
-| 5 | `feature:person`: biografía, "conocido por" y filmografía | ⏳ |
+| 4 | Navegación *type-safe*, `feature:detail` (tráiler y plataformas incluidos), *shared elements* | ` ✅ v0.4.0-fase4`|
+| 5 | `feature:person`: biografía, "conocido por" y filmografía | 🚧 En progreso |
 | 6 | `feature:favorites` con Room + WorkManager | ⏳ |
 | 7 | `feature:tvshows` | ⏳ |
 | 8 | Navegación adaptativa, Haze, aviso sin conexión | ⏳ |
