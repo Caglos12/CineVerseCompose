@@ -9,14 +9,16 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.example.cineversecompose.feature.detail.navigation.mediaDetailScreen
 import com.example.cineversecompose.feature.detail.navigation.navigateToMediaDetail
+import com.example.cineversecompose.feature.favorites.navigation.favoriteDetailScreen
+import com.example.cineversecompose.feature.favorites.navigation.favoritesScreen
+import com.example.cineversecompose.feature.favorites.navigation.navigateToFavoriteDetail
 import com.example.cineversecompose.feature.movies.navigation.MoviesRoute
 import com.example.cineversecompose.feature.movies.navigation.moviesScreen
 import com.example.cineversecompose.feature.person.navigation.navigateToPerson
 import com.example.cineversecompose.feature.person.navigation.personScreen
 
 /**
- * Grafo de navegación type-safe. Aquí (y sólo aquí) se conectan las features entre sí:
- * detail no conoce a person ni person conoce a detail; app los une con callbacks.
+ * Grafo de navegación type-safe. Aquí (y sólo aquí) se conectan las features entre sí.
  */
 @Composable
 fun CineVerseNavHost(
@@ -33,11 +35,17 @@ fun CineVerseNavHost(
         popEnterTransition = { fadeIn(tween(TRANSITION_MS)) },
         popExitTransition = { fadeOut(tween(TRANSITION_MS)) },
     ) {
+        // --- Pestañas principales ---
         moviesScreen(
             onMediaClick = { item ->
                 navController.navigateToMediaDetail(item.id, item.type, item.title, item.posterPath)
             },
         )
+        favoritesScreen(
+            onFavoriteClick = { favorite -> navController.navigateToFavoriteDetail(favorite) },
+        )
+
+        // --- Pantallas internas ---
         mediaDetailScreen(
             onBack = { navController.popBackStack() },
             onPersonClick = { member ->
@@ -49,6 +57,9 @@ fun CineVerseNavHost(
             onCreditClick = { credit ->
                 navController.navigateToMediaDetail(credit.mediaId, credit.mediaType, credit.title, credit.posterPath)
             },
+        )
+        favoriteDetailScreen(
+            onBack = { navController.popBackStack() },
         )
     }
 }
