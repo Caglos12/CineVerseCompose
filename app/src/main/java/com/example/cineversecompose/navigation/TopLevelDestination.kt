@@ -16,15 +16,18 @@ import com.example.cineversecompose.feature.favorites.navigation.FavoritesRoute
 import com.example.cineversecompose.feature.favorites.navigation.navigateToFavorites
 import com.example.cineversecompose.feature.movies.navigation.MoviesRoute
 import com.example.cineversecompose.feature.movies.navigation.navigateToMovies
+import com.example.cineversecompose.feature.tvshows.navigation.TvShowsRoute
+import com.example.cineversecompose.feature.tvshows.navigation.navigateToTvShows
 import kotlin.reflect.KClass
 
-/** Opciones del menú principal. En la Fase 7 se agrega Series. */
+/** Las 3 opciones del menú principal. */
 enum class TopLevelDestination(
     val route: KClass<*>,
     @StringRes val labelRes: Int,
     val icon: ImageVector,
 ) {
     MOVIES(MoviesRoute::class, R.string.nav_movies, CineIcons.Movie),
+    TV_SHOWS(TvShowsRoute::class, R.string.nav_tv, CineIcons.Tv),
     FAVORITES(FavoritesRoute::class, R.string.nav_favorites, Icons.Filled.Favorite),
 }
 
@@ -34,12 +37,7 @@ fun NavDestination?.topLevelDestination(): TopLevelDestination? =
         this?.hierarchy?.any { it.hasRoute(destination.route) } == true
     }
 
-/**
- * Cambio de pestaña conservando el estado de cada una (scroll, filtro, búsqueda):
- * - popUpTo + saveState: guarda la pila de la pestaña que dejas.
- * - restoreState: al volver, la restaura tal cual.
- * - launchSingleTop: tocar la pestaña actual no la duplica.
- */
+/** Cambio de pestaña conservando el estado de cada una (scroll, filtro, búsqueda). */
 fun NavController.navigateToTopLevel(destination: TopLevelDestination) {
     val options = navOptions {
         popUpTo(graph.findStartDestination().id) { saveState = true }
@@ -48,6 +46,7 @@ fun NavController.navigateToTopLevel(destination: TopLevelDestination) {
     }
     when (destination) {
         TopLevelDestination.MOVIES -> navigateToMovies(options)
+        TopLevelDestination.TV_SHOWS -> navigateToTvShows(options)
         TopLevelDestination.FAVORITES -> navigateToFavorites(options)
     }
 }
