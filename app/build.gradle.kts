@@ -24,8 +24,8 @@ android {
 
     defaultConfig {
         applicationId = "com.example.cineversecompose"
-        versionCode = 7
-        versionName = "0.7.0"
+        versionCode = 8
+        versionName = "0.8.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -78,6 +78,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
+
+    implementation(libs.androidx.compose.m3.adaptive)
+    implementation(libs.androidx.compose.m3.navigationSuite)
 
     // WorkManager + Hilt (sincronización de favoritos)
     implementation(libs.androidx.work.runtime.ktx)
