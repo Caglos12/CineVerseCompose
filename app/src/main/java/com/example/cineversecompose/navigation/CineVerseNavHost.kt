@@ -16,9 +16,11 @@ import com.example.cineversecompose.feature.movies.navigation.MoviesRoute
 import com.example.cineversecompose.feature.movies.navigation.moviesScreen
 import com.example.cineversecompose.feature.person.navigation.navigateToPerson
 import com.example.cineversecompose.feature.person.navigation.personScreen
+import com.example.cineversecompose.feature.tvshows.navigation.tvShowsScreen
 
 /**
- * Grafo de navegación type-safe. Aquí (y sólo aquí) se conectan las features entre sí.
+ * Grafo de navegación type-safe. Aquí (y sólo aquí) se conectan las features entre sí,
+ * por eso ninguna feature depende de otra.
  */
 @Composable
 fun CineVerseNavHost(
@@ -37,6 +39,11 @@ fun CineVerseNavHost(
     ) {
         // --- Pestañas principales ---
         moviesScreen(
+            onMediaClick = { item ->
+                navController.navigateToMediaDetail(item.id, item.type, item.title, item.posterPath)
+            },
+        )
+        tvShowsScreen(
             onMediaClick = { item ->
                 navController.navigateToMediaDetail(item.id, item.type, item.title, item.posterPath)
             },

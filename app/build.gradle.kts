@@ -24,8 +24,8 @@ android {
 
     defaultConfig {
         applicationId = "com.example.cineversecompose"
-        versionCode = 6
-        versionName = "0.6.0"
+        versionCode = 7
+        versionName = "0.7.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -61,6 +61,7 @@ dependencies {
     implementation(projects.feature.detail)
     implementation(projects.feature.person)
     implementation(projects.feature.favorites)
+    implementation(projects.feature.tvshows)
 
     // Core
     implementation(projects.core.data)

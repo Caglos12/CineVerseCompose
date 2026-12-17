@@ -16,4 +16,5 @@
     <string name="person_department_production">Producción</string>
     <string name="nav_movies">Películas</string>
     <string name="nav_favorites">Favoritos</string>
+    <string name="nav_tv">Series</string>
 </resources>
